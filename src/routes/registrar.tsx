@@ -55,6 +55,7 @@ function Registrar() {
     }
     setBusy(false);
     setProtocol(res.protocol);
+    return undefined;
   }
 
   return (

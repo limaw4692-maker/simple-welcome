@@ -15,7 +15,9 @@ import { Route as ConsultaRouteImport } from './routes/consulta'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegistrarRouteImport } from './routes/registrar'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminRelatoriosRouteImport } from './routes/admin.relatorios'
 import { Route as AdminManifestacoesIndexRouteImport } from './routes/admin.manifestacoes.index'
+import { Route as AdminManifestacoesIdRouteImport } from './routes/admin.manifestacoes.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,9 +49,19 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminRelatoriosRoute = AdminRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminManifestacoesIndexRoute = AdminManifestacoesIndexRouteImport.update({
   id: '/manifestacoes/',
   path: '/manifestacoes/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminManifestacoesIdRoute = AdminManifestacoesIdRouteImport.update({
+  id: '/manifestacoes/$id',
+  path: '/manifestacoes/$id',
   getParentRoute: () => AdminRoute,
 } as any)
 
@@ -59,7 +71,9 @@ export interface FileRoutesByFullPath {
   '/consulta': typeof ConsultaRoute
   '/login': typeof LoginRoute
   '/registrar': typeof RegistrarRoute
+  '/admin/relatorios': typeof AdminRelatoriosRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/manifestacoes/$id': typeof AdminManifestacoesIdRoute
   '/admin/manifestacoes/': typeof AdminManifestacoesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -67,7 +81,9 @@ export interface FileRoutesByTo {
   '/consulta': typeof ConsultaRoute
   '/login': typeof LoginRoute
   '/registrar': typeof RegistrarRoute
+  '/admin/relatorios': typeof AdminRelatoriosRoute
   '/admin': typeof AdminIndexRoute
+  '/admin/manifestacoes/$id': typeof AdminManifestacoesIdRoute
   '/admin/manifestacoes': typeof AdminManifestacoesIndexRoute
 }
 export interface FileRoutesById {
@@ -77,7 +93,9 @@ export interface FileRoutesById {
   '/consulta': typeof ConsultaRoute
   '/login': typeof LoginRoute
   '/registrar': typeof RegistrarRoute
+  '/admin/relatorios': typeof AdminRelatoriosRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/manifestacoes/$id': typeof AdminManifestacoesIdRoute
   '/admin/manifestacoes/': typeof AdminManifestacoesIndexRoute
 }
 export interface FileRouteTypes {
@@ -88,7 +106,9 @@ export interface FileRouteTypes {
     | '/consulta'
     | '/login'
     | '/registrar'
+    | '/admin/relatorios'
     | '/admin/'
+    | '/admin/manifestacoes/$id'
     | '/admin/manifestacoes/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -96,7 +116,9 @@ export interface FileRouteTypes {
     | '/consulta'
     | '/login'
     | '/registrar'
+    | '/admin/relatorios'
     | '/admin'
+    | '/admin/manifestacoes/$id'
     | '/admin/manifestacoes'
   id:
     | '__root__'
@@ -105,7 +127,9 @@ export interface FileRouteTypes {
     | '/consulta'
     | '/login'
     | '/registrar'
+    | '/admin/relatorios'
     | '/admin/'
+    | '/admin/manifestacoes/$id'
     | '/admin/manifestacoes/'
   fileRoutesById: FileRoutesById
 }
@@ -161,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/relatorios': {
+      id: '/admin/relatorios'
+      path: '/relatorios'
+      fullPath: '/admin/relatorios'
+      preLoaderRoute: typeof AdminRelatoriosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/manifestacoes/': {
       id: '/admin/manifestacoes/'
       path: '/manifestacoes'
@@ -168,16 +199,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminManifestacoesIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/manifestacoes/$id': {
+      id: '/admin/manifestacoes/$id'
+      path: '/manifestacoes/$id'
+      fullPath: '/admin/manifestacoes/$id'
+      preLoaderRoute: typeof AdminManifestacoesIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
 interface AdminRouteChildren {
+  AdminRelatoriosRoute: typeof AdminRelatoriosRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminManifestacoesIdRoute: typeof AdminManifestacoesIdRoute
   AdminManifestacoesIndexRoute: typeof AdminManifestacoesIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminRelatoriosRoute: AdminRelatoriosRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AdminManifestacoesIdRoute: AdminManifestacoesIdRoute,
   AdminManifestacoesIndexRoute: AdminManifestacoesIndexRoute,
 }
 

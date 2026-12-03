@@ -44,6 +44,7 @@ function Login() {
     try { await claim(); } catch { /* sem efeito */ }
     setBusy(false);
     navigate({ to: "/admin" });
+    return undefined;
   }
 
   return (
